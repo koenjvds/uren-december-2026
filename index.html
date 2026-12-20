@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f0"><meta name="robots" content="noindex,nofollow">
+<title>Uren doorgeven | Jongens voor de sfeer</title>
+<style>:root{--ink:#21211f;--soft:#656560;--accent:#fa5529;--line:#e6e5df;--paper:#f6f5f0;--error:#ac2b16;--muted:#f9f9f6;--green:#146047;font:16px/1.48 'Avenir Next','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select,input[type=checkbox]{cursor:pointer}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;transition:background .15s,transform .15s;min-height:44px;border-radius:10px;padding:0 12px}
+button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:progress}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2969b1;outline-offset:3px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrapper{width:min(1020px,91vw);margin:auto}header,nav,.brand,.period,.hero,.personal,.overall,.actions,footer,.tabletitle,.reviewtotal,.dialogbuttons,.reviewrow{display:flex;align-items:center;justify-content:space-between}
+header{height:94px;border-bottom:1px solid #d6d5ce}.brand{gap:16px}.brand img{width:49px;display:block}.brand>span{border-left:1px solid #c9c8c0;padding-left:17px;font-size:1.32rem;font-weight:800;letter-spacing:-.05em}.accent{color:var(--accent)}
+nav{gap:9px}.quiet{font-size:.92rem}.quiet:hover{background:#0000000b}
+.hero{position:relative;padding:34px 0 32px}.period{justify-content:flex-start;gap:8px;font-size:.95rem;font-weight:650}.period .icon{color:#d34119}
+h1,h2,.brand span,.overall strong,.reviewtotal strong{font-family:Montserrat,'Avenir Next',Arial,sans-serif;font-weight:800;line-height:1.1}h1{font-size:clamp(2.5rem,5vw,3.8rem);letter-spacing:-.06em;margin:8px 0 10px}h2{font-size:1.35rem;letter-spacing:-.04em}
+.hero p{font-size:1.06rem;color:#54544e}.record{width:25%;max-width:245px;position:absolute;right:2%;top:50%;transform:translateY(-50%)}
+.personal{gap:40px;margin-bottom:26px;align-items:flex-end}.identity{flex:1;max-width:535px}.identity label,.progress strong{font-size:.935rem;font-weight:650}
+.namebox{display:flex;position:relative;align-items:center;margin-top:7px}.namebox .icon{position:absolute;left:15px;color:var(--soft)}input,select{border-radius:8px;background:white;border:1px solid #d4d4cd;min-width:0;width:100%;height:43px;padding:0 10px;display:block;box-shadow:0 1px 2px #20202005}
+input:hover,select:hover{border-color:#9c9b94}input:focus,select:focus{outline:2px solid #f95a30;outline-offset:1px;border-color:#fff}.namebox input{padding-left:45px;height:51px;border-radius:11px}.namebox input::placeholder{color:#767670}.progress{width:31%;padding-bottom:6px}.progress>div:first-child{display:flex;justify-content:space-between;font-size:.9rem;align-items:center;color:var(--soft)}.progress strong{color:var(--ink)}.track{margin-top:10px;background:#deded7;border-radius:6px;height:7px;overflow:hidden}.track span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.card{background:#fff;border:1px solid #dfded7;border-radius:19px;box-shadow:0 3px 4px #27261903,0 11px 26px #34332b05;overflow:hidden}.tabletitle{padding:22px 27px}.tabletitle p{font-size:.94rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1.52fr 1.05fr 1.05fr 1.12fr 1fr .45fr;gap:clamp(12px,2.4vw,27px);align-items:center;padding:11px 27px}
+.grid.head{background:#f4f4f1;border-top:1px solid var(--line);font-size:.91rem;font-weight:650;color:#52524e}.grid.head span:last-child{text-align:center}
+.day{border-top:1px solid var(--line);position:relative;scroll-margin-top:12px}
+.day:focus-within{background:#fffaf6}.day.invalid{background:#fff6f3}.date{display:flex;align-items:center;gap:13px}.num{font-weight:750;font-size:1.15rem;display:grid;place-items:center;width:42px;height:42px;background:#f4f4f0;border-radius:11px}.weekday{font-weight:600}.weekend .num{background:#ffe9df;color:#a6320e}
+.grid input[type=time]{height:43px;min-width:0;appearance:none;-webkit-appearance:none;font-size:1rem;font-variant-numeric:tabular-nums}.grid input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}.grid input::-webkit-calendar-picker-indicator{opacity:.64;cursor:pointer}
+.grid label{min-width:0;display:block}.fieldname,.na span{display:none}.pause select{appearance:none;padding-right:24px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2350504d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") right 8px center/15px no-repeat}.pause .custom{display:flex;align-items:center;gap:4px}.custom input{padding:0 5px}.custom button{padding:0 4px;font-size:.9rem}
+.output{font-weight:700;letter-spacing:-.03em;white-space:nowrap}output.idle{color:#8f8e85;font-weight:500}.grid .na{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;cursor:pointer}.na input{appearance:none;margin:0;height:22px;width:22px;padding:0;border-radius:6px;display:grid;place-items:center;border:1.5px solid #b6b6ad}.na input:checked{background:var(--ink);border-color:var(--ink)}.na input:checked:after{content:'';width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}.off{background:#f7f7f4;color:#696962}.off .num{color:inherit;background:#ecece7}.off label:not(.na){opacity:.42}.off input:disabled,.off select:disabled{cursor:default}.off .output{font-weight:500;color:var(--soft);font-size:.92rem}.message{color:var(--error);font-size:.9rem;padding:0 27px 9px;margin-top:-4px}.message.info{color:var(--green)}.day input[aria-invalid=true],.day select[aria-invalid=true],#name[aria-invalid=true]{border-color:var(--error)}
+.overall{background:var(--ink);color:white;padding:25px 27px;gap:16px}.overall strong{font-size:2rem;letter-spacing:-.05em}.overall span{display:block;font-size:.95rem;color:#deddd5;margin-top:5px}.overall h2{overflow-wrap:anywhere}.actions{padding:22px 0 32px}.primary{background:var(--accent);color:#171410;padding:13px 23px;font-weight:750;min-height:50px;border-radius:12px}.primary:hover{background:#ff714b}footer{padding:20px 0 35px;border-top:1px solid #dad9d1;font-size:.9rem;color:var(--soft)}footer span:first-child{font-weight:700;color:var(--ink)}
+#feedback,#result{margin-top:15px;color:var(--error);font-weight:600}dialog{border:none;max-width:min(500px,92vw);width:100%;background:#fff;border-radius:17px;padding:25px;color:var(--ink);max-height:90dvh;overscroll-behavior:contain}dialog::backdrop{background:#15141288}dialog h2{font-size:1.6rem}dialog p{margin:12px 0 18px;overflow-wrap:anywhere}dialog p:empty{display:none}body:has(dialog[open]){overflow:hidden}
+.reviewrow{font-size:.91rem;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.reviewrow span{color:var(--soft);font-size:.885rem}.reviewtotal{background:var(--paper);border-radius:9px;padding:13px;margin:9px 0}.reviewtotal strong{font-size:1.3rem}.dialogbuttons{gap:8px}#delivery{font-size:.95rem;color:var(--soft)}.finish{padding:36px 26px;text-align:center}.finish .icon{color:var(--green);width:50px;height:50px}.finish p{margin:18px 0}
+@media(max-width:930px){.grid{gap:12px;padding:10px 16px;grid-template-columns:1.4fr 1.15fr 1.15fr 1.2fr 1fr .55fr}.tabletitle{padding:20px 16px}.date{gap:8px}.num{width:35px;height:38px}.wrapper{width:94vw}.weekday{font-size:.94rem}.record{right:0;width:22%}.progress{width:34%}.grid input,.grid select{padding-left:7px;padding-right:5px}.pause select{padding-right:21px}}
+@media(max-width:790px){.wrapper{width:min(92vw,620px)}header{height:75px}.brand img{width:39px}.brand{gap:10px}.brand>span{font-size:1.1rem;padding-left:11px}.quiet{font-size:.9rem;padding:0 6px;gap:5px}nav{gap:4px}.hero{padding:25px 0 21px}.hero p{font-size:1rem;max-width:80%}.intro{width:100%}.record{width:21%;right:-2%;top:41%}h1{font-size:clamp(1.88rem,6.6vw,2.6rem);margin:9px 0}.period{font-size:.9rem}.personal{display:block;margin:0 0 16px}.identity{max-width:none}.progress{width:100%;margin-top:19px}.progress strong,.progress span{font-size:.88rem}.track{height:6px;margin-top:6px}.tabletitle{display:block;padding:18px 15px}.tabletitle p{font-size:.875rem;margin-top:5px}.card{border-radius:15px}.grid.head{display:none}.grid{padding:10px 14px 14px;grid-template-columns:1fr 1fr 1fr;gap:6px 9px}.date{grid-column:1/3;gap:7px}.num{font-size:1rem;width:32px;height:32px;border-radius:8px}.weekday{font-size:1rem}.grid .na{grid-row:1;grid-column:3;justify-content:flex-end;font-size:.91rem}.na span,.fieldname{display:block}.fieldname{font-size:.85rem;font-weight:550;margin-bottom:4px;color:#565650}.grid input[type=time],.pause select,.custom input{height:45px;font-size:1rem}.grid input[type=time]{padding:0 5px}.grid input::-webkit-calendar-picker-indicator{display:none}.pause select{background-position:right 3px center;padding:0 16px 0 6px;font-size:1rem}.output{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:4px}.output .fieldname{margin-bottom:0;font-size:.91rem}.off label:not(.na){display:none}.off .output{display:none}.off .grid{padding-bottom:6px}.message{padding:0 14px 12px;font-size:.86rem}.overall{padding:19px 14px;align-items:flex-start;flex-direction:column;gap:10px}.overall strong{font-size:1.75rem}.overall span{font-size:.875rem}h2{font-size:1.22rem}.actions{padding-top:16px;gap:6px;flex-direction:column-reverse}.actions .primary{width:100%}dialog{padding:19px 15px}.reviewrow{font-size:.86rem}.reviewrow span{font-size:.8rem}footer{font-size:.84rem}}
+@media(max-width:470px){.hero p{max-width:95%}.record{width:22%;right:-2.5%;top:32%}.icon{width:18px;height:18px}.grid{gap:5px 7px}.grid .na{gap:5px}.na input{width:21px;height:21px}.reviewrow{display:grid;grid-template-columns:1fr auto;gap:3px}.reviewrow span{grid-row:2;grid-column:1/-1}.reviewrow b{grid-column:2;grid-row:1}.dialogbuttons .primary{padding:10px 14px}}
+@media(max-width:370px){.record,.brand>span{display:none}.grid{padding:9px 8px}.grid .na{font-size:.83rem}.grid input[type=time],.pause select{padding-left:4px}.grid input[type=time]{padding-right:0}.hero p{max-width:100%}}
+@media print{@page{size:A4 portrait;margin:13mm}body{background:white;color:black}.wrapper{width:100%}header{height:17mm}.brand img{width:10mm}.hero{padding:4mm 0}h1{font-size:26pt}nav,button,.actions,.record,.progress,.hero p,.tabletitle p,dialog,#feedback,footer,.na,.head span:last-child,.namebox svg{display:none!important}.grid,.grid.head{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:10px;padding:2mm 3mm}.num{background:none;width:auto;height:auto}.personal{display:block;margin-bottom:3mm}input,select,.grid input[type=time],.namebox input,.pause select{background:none!important;box-shadow:none;border:0;height:auto;padding:0;appearance:none}input::-webkit-calendar-picker-indicator{display:none}.tabletitle{padding:3mm}.fieldname{display:none}.off label:not(.na){display:block;visibility:hidden}.grid .output{display:block;grid-column:auto}.overall{display:flex;flex-direction:row;background:#eee;color:black;padding:5mm}.overall span{color:#333}.card{box-shadow:none}#sheet[hidden]{display:block!important}#done{display:none!important}.message{margin:0;padding:0 3mm 1mm}.day{break-inside:avoid}.date{grid-column:auto}.day .grid{padding:2mm 3mm}}
+.privacy{margin-top:20px;text-align:right;font-size:.94rem;color:var(--soft)}.privacy b{white-space:nowrap}#submit{font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 20px;gap:8px}#copy{margin:8px auto 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}#result{color:var(--green)}#result textarea{border:1px solid var(--line);border-radius:8px;font-size:1rem;padding:10px;margin-top:8px;color:var(--ink)}.reviewrow b{white-space:nowrap}dialog{overscroll-behavior:contain}.grid .custom button{white-space:nowrap}.date{white-space:nowrap}@media(max-width:790px){.privacy{text-align:center}.personal .namebox input{font-size:16px}.record{pointer-events:none}}@media print{.privacy{display:none}.grid .na{display:none!important}.grid .output{font-size:10pt}.off .output{visibility:visible}.output .fieldname{display:none}.card{width:100%}.overall strong{white-space:nowrap}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.6 21a7.4 6.7 0 0 1 14.8 0"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 14h2m4 0h2m-8 3.5h2"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.6 1-1.6 1.3-1.6 2.2M12 16.8h.01"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10l7.5 3.5L14 21zM10.5 13.5 21 3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</defs></svg>
+<div class="wrapper">
+<header>
+<div class="brand"><img src="data:image/png;base64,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" alt="Jongens voor de sfeer"><span>Crew<span class="accent">.</span></span></div>
+<nav><button id="printbtn" type="button" class="quiet"><svg class="icon"><use href="#print"/></svg>Print / PDF</button><button type="button" id="openhelp" class="quiet"><svg class="icon"><use href="#help"/></svg>Uitleg</button></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro"><div class="period"><svg class="icon"><use href="#calendar"/></svg>8 t/m 19 december 2026</div>
+<h1>Uren doorgeven<span class="accent">.</span></h1>
+<p>Vul je gewerkte uren in. Een dag vrij? Vink dan <b>N.v.t.</b> aan.</p></div>
+<svg class="record" viewBox="0 0 275 180" aria-hidden="true">
+<defs><path id="star" d="M0 -16Q1 -2 14 0Q1 2 0 16Q-1 2-14 0Q-1-2 0-16Z"/>
+<g id="stripe"><path d="M0 -68v8" stroke="#fff9ee" stroke-width="3.6" stroke-linecap="round"/></g></defs>
+<path d="M5 132q22 0 37-30t46 11M5 146q26 0 43-32t35 11M8 159q34-4 44-27t31 5" fill="none" stroke="#fd582d" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(144,91) rotate(12)"><circle cx="5" cy="5" r="78" fill="#ff5c32"/><circle r="77" fill="#1e1e1c"/>
+<g fill="none" stroke="#454541" stroke-width="1"><circle r="71"/><circle r="56"/><circle r="52"/><circle r="48"/><circle r="44"/><circle r="40"/><circle r="36"/></g>
+<g fill="none" stroke="#fff" opacity=".14"><path d="M-65 -3a65 65 0 0 1 30-52M65 3a65 65 0 0 1-30 52" stroke-width="5"/><path d="M-57 -2q-1-28 25-46M57 2q1 28-25 46" stroke-width="2"/></g>
+<use href="#stripe"/><use href="#stripe" transform="rotate(30)"/><use href="#stripe" transform="rotate(60)"/><use href="#stripe" transform="rotate(90)"/><use href="#stripe" transform="rotate(120)"/><use href="#stripe" transform="rotate(150)"/><use href="#stripe" transform="rotate(180)"/><use href="#stripe" transform="rotate(210)"/><use href="#stripe" transform="rotate(240)"/><use href="#stripe" transform="rotate(270)"/><use href="#stripe" transform="rotate(300)"/><use href="#stripe" transform="rotate(330)"/>
+<circle r="32" fill="#ff5b2b"/><path d="M-30-13 0 0 26-40" fill="none" stroke="#fffbf2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle r="7" fill="#1e1e1c"/><circle r="3" fill="#fffbf2"/></g>
+<use href="#star" transform="translate(48 43) scale(1.13)" fill="#ff5b2b"/><use href="#star" transform="translate(246 113) scale(.87)" fill="#20201d"/><use href="#star" transform="translate(230 137) scale(.45)" fill="#ff5b2b"/>
+<path d="M222 54l14-17 11 8 13-21" fill="none" stroke="#ff5b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+<form id="sheet" novalidate>
+<section class="personal"><div class="identity"><label for="name">Voor- en achternaam</label><div class="namebox"><svg class="icon"><use href="#person"/></svg><input id="name" name="name" type="text" autocomplete="name" maxlength="90" placeholder="Vul je naam in" required></div></div>
+<div class="progress"><div><strong>Voortgang</strong><span id="counter">0 van 12 dagen</span></div><div class="track"><span id="fill"></span></div></div></section>
+<section class="card" aria-labelledby="heading">
+<div class="tabletitle"><h2 id="heading">Je werkdagen</h2><p>De pauze staat op <b>1 uur</b>. Pas die per dag aan.</p></div>
+<div class="grid head" aria-hidden="true"><span>Datum</span><span>Starttijd</span><span>Eindtijd</span><span>Pauze</span><span>Gewerkt</span><span>N.v.t.</span></div>
+<div id="days"></div>
+<div class="overall"><div><h2 id="summaryname">Totaal gewerkte uren</h2><span id="details">0 werkdagen</span></div><strong id="total" aria-live="polite">0 u</strong></div>
+</section>
+<div id="feedback" role="alert" hidden></div>
+<p class="privacy">Na de controle kun je je overzicht via WhatsApp naar Koen sturen op <b>06 23 46 12 35</b>.</p><div class="actions"><button id="resetbtn" class="quiet" type="button">Opnieuw beginnen</button><button class="primary" type="submit" id="next">Uren controleren</button></div>
+</form>
+</main><footer><span>Jongens voor de sfeer</span><span>December 2026</span></footer>
+</div>
+<dialog id="helpDlg"><h2>Zo vul je je uren in</h2><p>Vul per dag je starttijd, eindtijd en totale pauze in. Van 08.00 tot 17.00 uur met 1 uur pauze is 8 uur werk. Zonder pauze kies je ‘Geen’. Via ‘Anders’ kun je een pauze in minuten invullen.</p><p>Werkte je door na middernacht? Zet de hele dienst op de dag waarop je begon. Een eerdere eindtijd telt als de volgende dag. Een tweede dienst kun je op die volgende dag invullen.</p><p>Op een vrije dag kies je N.v.t. (niet van toepassing). Was je al begonnen met invullen? Vink N.v.t. weer uit om je tijden terug te zien.</p><button class="primary close" type="button">Begrepen</button></dialog>
+<dialog id="resetDlg"><h2>Opnieuw beginnen?</h2><p>Je naam en alle ingevulde tijden worden gewist.</p><div class="dialogbuttons"><button type="button" class="quiet close">Annuleren</button><button class="primary" id="clear" type="button">Wis invoer</button></div></dialog>
+<dialog id="review"><h2>Kloppen je uren?</h2><p id="reviewname"></p><div id="reviewrows"></div><div class="reviewtotal"><b>Totaal</b><strong id="rtotal"></strong></div><p id="delivery"></p><p role="status" id="result"></p><div class="dialogbuttons"><button type="button" class="quiet close" id="back">Aanpassen</button><a class="primary" id="submit" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div><button id="copy" type="button" class="quiet">Bericht kopiëren</button></dialog>
+<script>function minutes(value){
+  if(typeof value !== 'string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return null
+  return Number(value.slice(0,2))*60+Number(value.slice(3))
+}
+function formatTime(n){
+  return Math.floor(n/60)+' u'+(n%60?' '+String(n%60).padStart(2,'0')+' min':'')
+}
+function calculate(rows){
+  if(!Array.isArray(rows)||rows.length!==12)throw new Error('Controleer alle twaalf dagen.')
+  let previousEnd=-1
+  const days=rows.map((row,i)=>{
+    const date='2026-12-'+String(i+8).padStart(2,'0')
+    if(!row||row.date!==date||typeof row.na!=='boolean')throw new Error('Onjuiste datum.')
+    if(row.na)return {date,na:true,start:'',end:'',pause:0,net:0,night:false}
+    const {start,end,pause}=row
+    const a=minutes(start), b=minutes(end)
+    const item={date,na:false,start,end,pause,net:0,night:false}
+    const fail=(field,error)=>({...item,field,error})
+    if(a===null)return fail('start','Vul de begintijd in.')
+    if(b===null)return fail('end','Vul de eindtijd in.')
+    if(a===b)return fail('end','Begin en einde zijn gelijk.')
+    item.night=b<a
+    const stop=b+(item.night?1440:0)
+    if(!Number.isInteger(pause)||pause<0||pause>=1440)return fail('pause','Vul de pauze in minuten in.')
+    if(pause>=stop-a)return fail('pause','De pauze moet korter zijn dan de dienst.')
+    const overlap=a+i*1440<previousEnd
+    previousEnd=stop+i*1440
+    if(overlap)return fail('start','Overlap met de vorige nachtdienst.')
+    item.net=stop-a-pause
+    return item
+  })
+  const valid=days.filter(d=>!d.error)
+  const worked=valid.filter(d=>!d.na)
+  return {days,complete:valid.length,count:worked.length,total:worked.reduce((n,d)=>n+d.net,0),breaks:worked.reduce((n,d)=>n+d.pause,0)}
+}
+function cleanName(value){
+  if(typeof value!=='string')return ''
+  const s=value.trim().replace(/\s+/g,' ')
+  return s.length>=2&&s.length<=90&&/^\p{L}[\p{L}\p{M} .’'\-]*$/u.test(s)?s:''
+}
+</script><script>'use strict'
+const $=id=>document.getElementById(id)
+const labels=['Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag','Maandag']
+const whatsappNumber='31623461235'
+const form=$('sheet'), who=$('name'), target=$('days'), review=$('review')
+let touched=false, currentSummary=""
+const two=n=>String(n).padStart(2,'0')
+const asClock=n=>Math.floor(n/60)+':'+two(n%60)
+const dates=Array.from({length:12},(_,i)=>'2026-12-'+two(i+8))
+const title=i=>labels[i%7]+' '+(8+i)+' december'
+const opt=[0,5,10,15,20,25,30,35,40,45,50,55,60,75,90,105,120,150,180,210,240].map(n=>'<option value="'+n+'"'+(n===60?' selected':'')+'>'+(n===0?'Geen':n===60?'1 uur':n%60===0?n/60+' uur':n<60?n+' min':asClock(n)+' u')+'</option>').join('')
+const days=dates.map((date,i)=>{
+  const div=document.createElement('div')
+  div.className='day'+(i%7===4||i%7===5?' weekend':'')
+  div.setAttribute('role','group');div.setAttribute('aria-label',title(i))
+  const label=title(i)
+  div.innerHTML='<div class="grid"><div class="date"><span class="num">'+two(i+8)+'</span><span class="weekday">'+labels[i%7]+'</span></div>'+
+  ['Starttijd','Eindtijd'].map((l,k)=>'<label><span class="fieldname">'+l+'</span><input aria-label="'+l+' '+label+'" type="time" step="60" class="'+(k?'end':'start')+'" required aria-describedby="hint'+i+'"></label>').join('')+
+  '<label class="pause"><span class="fieldname">Pauze</span><select aria-label="Pauze '+label+'" aria-describedby="hint'+i+'">'+opt+'<option value="other">Anders…</option></select><span class="custom" hidden><input type="number" step="1" min="0" max="1439" inputmode="numeric" placeholder="min" aria-label="Pauze in minuten '+label+'" aria-describedby="hint'+i+'"><button type="button" aria-label="Terug naar de pauzelijst '+label+'" title="Pauzelijst">min ▾</button></span></label>'+
+  '<div class="output"><span class="fieldname">Gewerkt</span><output aria-label="Gewerkt '+label+'"></output></div><label class="na"><input type="checkbox" aria-label="N.v.t. '+label+'"><span>N.v.t.</span></label></div><p class="message" id="hint'+i+'" hidden></p>'
+  target.appendChild(div)
+  const get=sel=>div.querySelector(sel)
+  const row={div,date,start:get('.start'),end:get('.end'),na:get('.na input'),pause:get('select'),custom:get('.custom'),other:get('.custom input'),out:get('output'),msg:get('.message')}
+  row.pause.onchange=()=>{update();if(row.pause.value==='other')row.other.focus()}
+  get('.custom button').onclick=()=>{row.pause.value='60';update();row.pause.focus()}
+  return row
+})
+function readRows(){
+  return days.map(r=>({date:r.date,start:r.start.value,end:r.end.value,na:r.na.checked,pause:r.pause.value==='other'?(r.other.value===''?null:Number(r.other.value)):Number(r.pause.value)}))
+}
+function timeInput(r,field){return field==='pause'&&r.pause.value==='other'?r.other:r[field]}
+function update(){
+  const m=calculate(readRows())
+  m.days.forEach((v,i)=>{
+    const row=days[i],custom=row.pause.value==='other'
+    const showError=v.error&&(touched||(row.start.value&&row.end.value&&(v.field!=='pause'||!custom||row.other.value)))
+    row.div.classList.toggle('off',v.na)
+    row.div.classList.toggle('invalid',!!showError)
+    row.pause.hidden=custom;row.custom.hidden=!custom
+    for(const ctrl of [row.start,row.end,row.pause,row.other,row.custom.querySelector('button')]){
+      ctrl.disabled=v.na||(ctrl===row.other&&!custom)
+      ctrl.setAttribute('aria-invalid',showError&&ctrl===timeInput(row,v.field)?'true':'false')
+    }
+    row.out.className=v.error?'idle':''
+    row.out.textContent=v.na?'N.v.t.':v.error?'–':formatTime(v.net)
+    row.msg.textContent=showError?v.error:v.night?'Eindtijd op '+(9+i)+' december (volgende dag).':''
+    row.msg.hidden=!row.msg.textContent;row.msg.classList.toggle('info',!showError)
+  })
+  $('total').textContent=formatTime(m.total)
+  $('summaryname').textContent=cleanName(who.value)?'Totaal voor '+cleanName(who.value):'Totaal gewerkte uren'
+  $('details').textContent=m.count+(m.count===1?' werkdag':' werkdagen')+' · '+formatTime(m.breaks)+' pauze afgetrokken'
+  $('counter').textContent=m.complete+' van 12 dagen';$('fill').style.width=m.complete/12*100+'%'
+  who.setAttribute('aria-invalid',touched&&!cleanName(who.value)?'true':'false')
+  return m
+}
+function onedit(){$('feedback').hidden=true;update()}
+form.addEventListener('input',onedit)
+form.addEventListener('change',onedit)
+function clearForm(){
+  form.reset();touched=false;currentSummary=''
+  $('feedback').hidden=true;update()
+  window.scrollTo({top:0,behavior:'smooth'})
+}
+$('resetbtn').onclick=()=>$('resetDlg').showModal()
+$('openhelp').onclick=()=>$('helpDlg').showModal()
+$('clear').onclick=()=>{$('resetDlg').close();clearForm()}
+
+$('printbtn').onclick=()=>window.print()
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+
+function report(text,input){
+  $('feedback').textContent=text;$('feedback').hidden=false
+  input.focus();input.scrollIntoView({block:'center',behavior:'smooth'})
+}
+function overview(name,m){
+  return ['Hoi Koen! Hierbij mijn uren voor 8 t/m 19 december 2026.','','*'+name+'*',...m.days.map((d,i)=>labels[i%7].slice(0,2)+' '+(i+8)+' dec  '+(d.na?'N.v.t.':d.start+'–'+d.end+(d.night?' (+1 dag)':'')+' · '+d.pause+' min pauze · '+formatTime(d.net))),'','*Totaal '+formatTime(m.total)+' netto*',m.count+(m.count===1?' werkdag':' werkdagen')+' · '+formatTime(m.breaks)+' pauze'].join('\n')
+}
+form.onsubmit=e=>{
+  e.preventDefault();touched=true
+  const m=update(),name=cleanName(who.value)
+  if(!name)return report('Vul je voor- en achternaam in.',who)
+  const bad=m.days.findIndex(d=>d.error)
+  if(bad!==-1)return report(title(bad)+'. '+m.days[bad].error+' Niet gewerkt? Kies N.v.t.',timeInput(days[bad],m.days[bad].field))
+  currentSummary=overview(name,m)
+  $('feedback').hidden=true;$('result').textContent=''
+  $('reviewname').textContent=name+' · 8 t/m 19 december 2026'
+  $('reviewrows').replaceChildren()
+  m.days.forEach((d,i)=>{
+    const line=document.createElement('div');line.className='reviewrow'
+    const day=document.createElement('strong');day.textContent=labels[i%7].slice(0,2)+' '+(8+i)+' dec'
+    const detail=document.createElement('span');detail.textContent=d.na?'':d.start+' – '+d.end+(d.night?' (+1)':'')+' · '+d.pause+' min pauze'
+    const net=document.createElement('b');net.textContent=d.na?'N.v.t.':formatTime(d.net)
+    line.append(day,detail,net);$('reviewrows').append(line)
+  })
+  $('rtotal').textContent=formatTime(m.total)
+  $('delivery').textContent=(m.count===0?'Alle dagen staan op N.v.t. ':'')+'Open WhatsApp en tik op verzenden om je uren door te geven aan Koen (06 23 46 12 35).'
+  $('submit').href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(currentSummary)
+  review.showModal();review.scrollTop=0
+}
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(currentSummary);$('result').textContent='Gekopieerd. Plak het overzicht in je bericht aan Koen en verstuur het.'}
+  catch{const box=document.createElement('textarea');box.readOnly=true;box.value=currentSummary;box.rows=8;box.style.width='100%';$('result').replaceChildren('Kopieer dit overzicht en stuur het naar Koen.',box);box.select()}
+}
+
+review.addEventListener('close',()=>{$('submit').removeAttribute('href');currentSummary='';$('result').replaceChildren()})
+update()
+</script></body></html>
