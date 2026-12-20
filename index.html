@@ -280,7 +280,21 @@ dialog p:empty{display:none}
   .overall{padding:4mm 0}
   .overall span{color:#222}
   #total{font-size:16pt}
-}</style>
+}
+.reviewhead,.extras{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.reviewhead h2{font-size:clamp(1rem,5vw,1.4rem)}
+#reviewname{margin-top:0}
+#review #delivery p,#emptydays{font-size:.85rem;margin:10px 0}
+#emptydays{font-weight:700}
+#deliveryoptions{display:grid;gap:6px}
+#deliveryoptions .primary{width:100%;font-size:.95rem}
+#deliveryoptions button:disabled{cursor:default;background:#444}
+#deliveryoptions .quiet{display:flex;justify-content:center;align-items:center;color:#111;min-height:44px}
+#mailstatus{font-weight:700}
+.receipt{margin:3rem 0}
+.receipt p{margin:1rem 0}
+.extras .quiet,#copy{min-height:44px;display:inline-flex;align-items:center;color:inherit;margin:0;font-size:.81rem;font-weight:400}
+@media screen and (max-width:370px){.reviewhead button,.extras .quiet,#copy{font-size:.76rem}}</style>
 </head>
 <body>
 <header>
@@ -314,13 +328,36 @@ dialog p:empty{display:none}
 <div class="overall"><div><h2 id="summaryname">Totaal gewerkte uren</h2><span id="details">0 werkdagen</span></div><strong id="total" aria-live="polite">0 u</strong></div>
 </section>
 <div id="feedback" role="alert" hidden></div>
-<p class="privacy">Na de controle stuur je je uren via WhatsApp naar Koen op <b>06 23 46 12 35</b>.</p><div class="actions"><button id="resetbtn" class="quiet" type="button">Opnieuw beginnen</button><button class="primary" type="submit" id="next">Uren controleren</button></div>
+<p class="privacy">Na de controle kun je je uren mailen naar Koen of via WhatsApp sturen.</p><div class="actions"><button id="resetbtn" class="quiet" type="button">Opnieuw beginnen</button><button class="primary" type="submit" id="next">Uren controleren</button></div>
 </form>
 </main><footer><span>Jongens voor de sfeer</span><button id="printbtn" type="button" class="quiet">Print / PDF</button></footer>
 </div>
 <dialog id="helpDlg"><h2>Zo vul je je uren in</h2><p>Vul per dag je starttijd, eindtijd en totale pauze in. Van 08.00 tot 17.00 uur met 1 uur pauze is 8 uur werk. Zonder pauze kies je ‘Geen’. Via ‘Anders’ kun je een pauze in minuten invullen.</p><p>Werkte je door na middernacht? Zet de hele dienst op de dag waarop je begon. Een eerdere eindtijd telt als de volgende dag. Een tweede dienst kun je op die volgende dag invullen.</p><p>Op een vrije dag kies je N.v.t. (niet van toepassing). Was je al begonnen met invullen? Vink N.v.t. weer uit om je tijden terug te zien.</p><button class="primary close" type="button">Begrepen</button></dialog>
 <dialog id="resetDlg"><h2>Opnieuw beginnen?</h2><p>Je naam en alle ingevulde tijden worden gewist.</p><div class="dialogbuttons"><button type="button" class="quiet close">Annuleren</button><button class="primary" id="clear" type="button">Wis invoer</button></div></dialog>
-<dialog id="review"><h2>Kloppen je uren?</h2><p id="reviewname"></p><div id="reviewrows"></div><div class="reviewtotal"><b>Totaal</b><strong id="rtotal"></strong></div><p id="delivery"></p><p role="status" id="result"></p><div class="dialogbuttons"><button type="button" class="quiet close" id="back">Aanpassen</button><a class="primary" id="submit" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div><button id="copy" type="button" class="quiet">Bericht kopiëren</button></dialog>
+<dialog id="review" aria-labelledby="reviewtitle">
+  <div class="reviewhead">
+    <h2 id="reviewtitle">Kloppen je uren?</h2>
+    <button type="button" class="quiet close" id="back">Aanpassen</button>
+  </div>
+  <p id="reviewname"></p>
+  <div id="reviewrows"></div>
+  <div class="reviewtotal"><b>Totaal</b><strong id="rtotal"></strong></div>
+  <p id="emptydays" hidden>Alle dagen staan op N.v.t.</p>
+  <div id="delivery">
+    <p id="deliveryhint">Je mailapp opent met het adres en je volledige overzicht. Wil je de PDF meesturen? Download hem en voeg hem toe aan de mail.</p>
+    <p role="status" id="mailstatus"></p>
+    <div id="deliveryoptions">
+      <a class="primary" id="compose">Mail opstellen voor Koen</a>
+      <a class="quiet" id="submit" target="_blank" rel="noopener noreferrer">Via WhatsApp</a>
+    </div>
+    <div class="extras">
+      <a class="quiet" id="download" hidden>Download PDF</a>
+      <button id="copy" type="button" class="quiet">Bericht kopiëren</button>
+    </div>
+    <p role="status" id="pdfstatus"></p>
+    <p role="status" id="result"></p>
+  </div>
+</dialog>
 <script>function minutes(value){
   if(typeof value !== 'string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return null
   return Number(value.slice(0,2))*60+Number(value.slice(3))
@@ -360,7 +397,174 @@ function cleanName(value){
   if(typeof value!=='string')return ''
   const s=value.trim().replace(/\s+/g,' ')
   return s.length>=2&&s.length<=90&&/^\p{L}[\p{L}\p{M} .’'\-]*$/u.test(s)?s:''
-}</script><script>'use strict'
+}</script><script>// One A4 sheet, drawn locally with the same lettering and fonts as the form.
+async function makeHoursPdf(name, m) {
+  if (!name || m.complete !== 12 || m.days.length !== 12 || m.days.some(d => d.error)) {
+    throw new Error('Controleer je naam en alle twaalf dagen.')
+  }
+  const logo = document.querySelector('.logo')
+  if (document.fonts) await document.fonts.ready
+  if (logo.decode) await logo.decode()
+
+  const canvas = document.createElement('canvas')
+  const scale = 3
+  canvas.width = 595 * scale
+  canvas.height = 842 * scale
+  const ctx = canvas.getContext('2d', {alpha:false})
+  if (!ctx) throw new Error('Je browser kan de PDF niet maken.')
+  ctx.scale(scale, scale)
+  ctx.textBaseline = 'middle'
+  const rect = (x,y,w,h,color) => {
+    ctx.fillStyle = color
+    ctx.fillRect(x,y,w,h)
+  }
+  const label = (value,x,y,size,bold=false,color='#000',align='left',max=500) => {
+    ctx.font = (bold?'700 ':'400 ') + size + 'px Montserrat, Arial, sans-serif'
+    ctx.textAlign = align
+    ctx.fillStyle = color
+    ctx.fillText(value,x,y,max)
+  }
+
+  rect(0,0,595,842,'#fff')
+  rect(31,31,533,90,'#000')
+  const mark = document.createElement('canvas')
+  mark.width = 45 * scale
+  mark.height = 60 * scale
+  const ink = mark.getContext('2d')
+  ink.drawImage(logo,0,0,mark.width,mark.height)
+  ink.globalCompositeOperation = 'source-in'
+  ink.fillStyle = '#fff'
+  ink.fillRect(0,0,mark.width,mark.height)
+  ctx.drawImage(mark,47,46,45,60)
+  rect(109,49,0.6,54,'#777')
+  const heading = document.querySelector('h1 svg')
+  if (heading && typeof Path2D !== 'undefined') {
+    const box = heading.viewBox.baseVal
+    ctx.save()
+    ctx.translate(127,52)
+    ctx.scale(199/box.width,199/box.width)
+    ctx.translate(-box.x,-box.y)
+    ctx.fillStyle = '#fff'
+    ctx.fill(new Path2D(heading.querySelector('path').getAttribute('d')))
+    ctx.restore()
+  } else {
+    label('Uren doorgeven',127,68,22,true,'#fff')
+  }
+  label('8 t/m 19 december 2026',127,96,10,false,'#fff')
+
+  label('Medewerker',31,143,10,false,'#555')
+  ctx.font = '700 15px Montserrat, Arial, sans-serif'
+  if (ctx.measureText(name).width <= 533) {
+    label(name,31,164,15,true,'#000','left',533)
+  } else {
+    // Split long names near the middle, retaining complete words when possible.
+    const letters = Array.from(name)
+    const middle = Math.floor(letters.length/2)
+    let cut = middle
+    for (let i=0; i<letters.length/6; i++) {
+      if (letters[middle+i] === ' ') {cut = middle+i; break}
+      if (letters[middle-i] === ' ') {cut = middle-i; break}
+    }
+    label(letters.slice(0,cut).join('').trim(),31,160,12,true,'#000','left',533)
+    label(letters.slice(cut).join('').trim(),31,175,12,true,'#000','left',533)
+  }
+
+  rect(31,192,533,30,'#000')
+  for (const [heading,x] of [['Datum',44],['Starttijd',211],['Eindtijd',276],['Pauze',384]]) {
+    label(heading,x,207,10,true,'#fff')
+  }
+  label('Gewerkt',551,207,10,true,'#fff','right')
+  m.days.forEach((day,i) => {
+    const y = 240 + 36*i
+    if (i) rect(31,y-18,533,0.6,'#ccc')
+    label(labels[i%7]+' '+(8+i)+' december',44,y,10.5,!day.na,day.na?'#555':'#000')
+    if (day.na) {
+      label('N.v.t.',551,y,10.5,false,'#555','right')
+    } else {
+      label(day.start,211,y,10.5)
+      label(day.end+(day.night?' (+1 dag)':''),276,y,10.5)
+      label(day.pause+' min',384,y,10.5)
+      label(formatTime(day.net),551,y,10.5,true,'#000','right')
+    }
+  })
+  rect(31,654,533,62,'#000')
+  label('Totaal gewerkte uren',44,675,13,true,'#fff')
+  label(m.count+(m.count===1?' werkdag':' werkdagen')+' · '+formatTime(m.breaks)+' pauze afgetrokken',44,696,10,false,'#fff')
+  label(formatTime(m.total),551,685,19,true,'#fff','right')
+  const notes = []
+  if (m.days.some(d=>d.na)) notes.push('N.v.t. betekent dat je die dag niet hebt gewerkt.')
+  if (m.days.some(d=>d.night)) notes.push('Bij (+1 dag) eindigde de dienst op de volgende dag.')
+  notes.forEach((note,i)=>label(note,31,735+15*i,9,false,'#555'))
+  rect(31,780,533,0.6,'#aaa')
+  label('Jongens voor de sfeer',31,797,9.5,true)
+  label('Urenoverzicht december 2026',564,797,9.5,false,'#555','right')
+
+  // Embed the high-resolution canvas in a PDF without uploading any employee data.
+  const jpeg = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.94))
+  if (!jpeg || jpeg.type !== 'image/jpeg') throw new Error('PDF maken is niet gelukt.')
+  const chunks = []
+  const offsets = [0]
+  let length = 0
+  // Only ASCII PDF operators are appended as strings. All other bytes are binary.
+  function append(part) {
+    chunks.push(part)
+    length += typeof part === 'string' ? part.length : part.size
+  }
+  function object(id,body) {
+    offsets[id] = length
+    append(id+' 0 obj\n'+body+'\nendobj\n')
+  }
+  append('%PDF-1.4\n')
+  append(new Blob([new Uint8Array([37,226,227,207,211,10])]))
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>')
+  object(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+  object(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Sheet 5 0 R >> >> /Contents 4 0 R >>')
+  const draw = 'q\n595.28 0 0 841.89 0 0 cm\n/Sheet Do\nQ\n'
+  object(4,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream')
+  offsets[5] = length
+  append('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.size+' >>\nstream\n')
+  append(jpeg)
+  append('\nendstream\nendobj\n')
+  const xref = length
+  append('xref\n0 6\n0000000000 65535 f \n')
+  for (const offset of offsets.slice(1)) append(String(offset).padStart(10,'0')+' 00000 n \n')
+  append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n')
+  canvas.width = canvas.height = 1
+  return new Blob(chunks,{type:'application/pdf'})
+}
+'use strict'
+const mailTo='koen'+'@'+'jongensvoordesfeer.nl'
+function mailDraft(name,overview){
+  const subject='JVDS | Uren 8 t/m 19 december 2026 | '+name
+  const body=overview.replaceAll('*','').replaceAll(' · ',' / ').replaceAll('–','-').replaceAll('\n','\r\n')
+  return 'mailto:'+mailTo+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+}
+let renderVersion=0, documentURL=''
+function releaseOverview(){
+  renderVersion++
+  if(documentURL) URL.revokeObjectURL(documentURL)
+  documentURL=''
+  $('download').hidden=true
+  $('download').removeAttribute('href')
+  $('pdfstatus').textContent=''
+}
+async function prepareOverview(name,m){
+  releaseOverview()
+  const version=renderVersion
+  $('pdfstatus').textContent='Je PDF wordt gemaakt…'
+  try {
+    const pdf=await makeHoursPdf(name,m)
+    if(version!==renderVersion||!review.open)return
+    documentURL=URL.createObjectURL(pdf)
+    $('download').href=documentURL
+    $('download').download='JVDS-uren-'+name.replace(/\s+/g,'-')+'-december-2026.pdf'
+    $('download').hidden=false
+    $('pdfstatus').textContent=''
+  }catch{
+    if(version===renderVersion) $('pdfstatus').textContent='De PDF kon niet worden gemaakt. Je kunt je uren via WhatsApp sturen.'
+  }
+}
+'use strict'
 const $=id=>document.getElementById(id)
 const labels=['Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag','Maandag']
 const whatsappNumber='31623461235'
@@ -455,14 +659,16 @@ form.onsubmit=e=>{
     line.append(day,detail,net);$('reviewrows').append(line)
   })
   $('rtotal').textContent=formatTime(m.total)
-  $('delivery').textContent=(m.count===0?'Alle dagen staan op N.v.t. ':'')+'Open WhatsApp en tik op verzenden om je uren door te geven aan Koen (06 23 46 12 35).'
+  $('emptydays').hidden=m.count!==0
+  $('compose').href=mailDraft(name,currentSummary)
   $('submit').href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(currentSummary)
   review.showModal();review.scrollTop=0
+  prepareOverview(name,m)
 }
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(currentSummary);$('result').textContent='Gekopieerd. Plak het overzicht in je bericht aan Koen en verstuur het.'}
   catch{const box=document.createElement('textarea');box.readOnly=true;box.value=currentSummary;box.rows=8;box.style.width='100%';$('result').replaceChildren('Kopieer dit overzicht en stuur het naar Koen.',box);box.select()}
 }
 
-review.addEventListener('close',()=>{$('submit').removeAttribute('href');currentSummary='';$('result').replaceChildren()})
+review.addEventListener('close',()=>{releaseOverview();$('compose').removeAttribute('href');$('submit').removeAttribute('href');currentSummary='';$('result').replaceChildren()})
 update()</script></body></html>
