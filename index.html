@@ -286,13 +286,7 @@ dialog p:empty{display:none}
 #reviewname{margin-top:0}
 #review #delivery p,#emptydays{font-size:.85rem;margin:10px 0}
 #emptydays{font-weight:700}
-#deliveryoptions{display:grid;gap:6px}
-#deliveryoptions .primary{width:100%;font-size:.95rem}
-#deliveryoptions button:disabled{cursor:default;background:#444}
-#deliveryoptions .quiet{display:flex;justify-content:center;align-items:center;color:#111;min-height:44px}
-#mailstatus{font-weight:700}
-.receipt{margin:3rem 0}
-.receipt p{margin:1rem 0}
+#submit{width:100%;font-size:1rem}
 .extras .quiet,#copy{min-height:44px;display:inline-flex;align-items:center;color:inherit;margin:0;font-size:.81rem;font-weight:400}
 @media screen and (max-width:370px){.reviewhead button,.extras .quiet,#copy{font-size:.76rem}}</style>
 </head>
@@ -328,7 +322,7 @@ dialog p:empty{display:none}
 <div class="overall"><div><h2 id="summaryname">Totaal gewerkte uren</h2><span id="details">0 werkdagen</span></div><strong id="total" aria-live="polite">0 u</strong></div>
 </section>
 <div id="feedback" role="alert" hidden></div>
-<p class="privacy">Na de controle kun je je uren mailen naar Koen of via WhatsApp sturen.</p><div class="actions"><button id="resetbtn" class="quiet" type="button">Opnieuw beginnen</button><button class="primary" type="submit" id="next">Uren controleren</button></div>
+<p class="privacy">Na de controle stuur je je uren via WhatsApp naar Koen op <b>06 23 46 12 35</b>.</p><div class="actions"><button id="resetbtn" class="quiet" type="button">Opnieuw beginnen</button><button class="primary" type="submit" id="next">Uren controleren</button></div>
 </form>
 </main><footer><span>Jongens voor de sfeer</span><button id="printbtn" type="button" class="quiet">Print / PDF</button></footer>
 </div>
@@ -344,12 +338,8 @@ dialog p:empty{display:none}
   <div class="reviewtotal"><b>Totaal</b><strong id="rtotal"></strong></div>
   <p id="emptydays" hidden>Alle dagen staan op N.v.t.</p>
   <div id="delivery">
-    <p id="deliveryhint">Je mailapp opent met het adres en je volledige overzicht. Wil je de PDF meesturen? Download hem en voeg hem toe aan de mail.</p>
-    <p role="status" id="mailstatus"></p>
-    <div id="deliveryoptions">
-      <a class="primary" id="compose">Mail opstellen voor Koen</a>
-      <a class="quiet" id="submit" target="_blank" rel="noopener noreferrer">Via WhatsApp</a>
-    </div>
+    <p>Je uren staan klaar in een bericht aan Koen (06 23 46 12 35). Tik in WhatsApp op <b>Verzenden</b>.</p>
+    <a class="primary" id="submit" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
     <div class="extras">
       <a class="quiet" id="download" hidden>Download PDF</a>
       <button id="copy" type="button" class="quiet">Bericht kopiëren</button>
@@ -533,12 +523,6 @@ async function makeHoursPdf(name, m) {
   return new Blob(chunks,{type:'application/pdf'})
 }
 'use strict'
-const mailTo='koen'+'@'+'jongensvoordesfeer.nl'
-function mailDraft(name,overview){
-  const subject='JVDS | Uren 8 t/m 19 december 2026 | '+name
-  const body=overview.replaceAll('*','').replaceAll(' · ',' / ').replaceAll('–','-').replaceAll('\n','\r\n')
-  return 'mailto:'+mailTo+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
-}
 let renderVersion=0, documentURL=''
 function releaseOverview(){
   renderVersion++
@@ -561,7 +545,8 @@ async function prepareOverview(name,m){
     $('download').hidden=false
     $('pdfstatus').textContent=''
   }catch{
-    if(version===renderVersion) $('pdfstatus').textContent='De PDF kon niet worden gemaakt. Je kunt je uren via WhatsApp sturen.'
+    if(version!==renderVersion)return
+    $('pdfstatus').textContent='De PDF kon niet worden gemaakt. Je kunt je uren via WhatsApp sturen.'
   }
 }
 'use strict'
@@ -660,7 +645,6 @@ form.onsubmit=e=>{
   })
   $('rtotal').textContent=formatTime(m.total)
   $('emptydays').hidden=m.count!==0
-  $('compose').href=mailDraft(name,currentSummary)
   $('submit').href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(currentSummary)
   review.showModal();review.scrollTop=0
   prepareOverview(name,m)
@@ -670,5 +654,5 @@ $('copy').onclick=async()=>{
   catch{const box=document.createElement('textarea');box.readOnly=true;box.value=currentSummary;box.rows=8;box.style.width='100%';$('result').replaceChildren('Kopieer dit overzicht en stuur het naar Koen.',box);box.select()}
 }
 
-review.addEventListener('close',()=>{releaseOverview();$('compose').removeAttribute('href');$('submit').removeAttribute('href');currentSummary='';$('result').replaceChildren()})
+review.addEventListener('close',()=>{releaseOverview();$('submit').removeAttribute('href');currentSummary='';$('result').replaceChildren()})
 update()</script></body></html>
